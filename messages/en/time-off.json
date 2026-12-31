@@ -1,0 +1,113 @@
+{
+  "title": "Time off",
+  "waiting": {
+    "title": "Waiting for you",
+    "some": "{count, plural, one {1 request is waiting} other {{n} requests are waiting}}",
+    "none": "No requests are waiting",
+    "noneAbout": "New requests show up here and on your home page.",
+    "leftAfter": "{days} left after this.",
+    "also": "Away on the same days: {names}.",
+    "approve": "Approve",
+    "decline": "Decline",
+    "approveFor": "Approve the request of {name}",
+    "declineFor": "Decline the request of {name}",
+    "why": "A few words for {name}",
+    "whyHint": "They will see this next to the answer.",
+    "send": "Decline",
+    "approved": "Approved: {name}, {days}.",
+    "declined": "Declined: {name}, {days}."
+  },
+  "views": {
+    "label": "Show",
+    "calendar": "Calendar",
+    "requests": "Requests",
+    "balances": "Balances",
+    "mine": "My time off"
+  },
+  "calendar": {
+    "title": "Who is away in {month}",
+    "nobody": "Nobody is away in {month}",
+    "name": "Name",
+    "away": "Away",
+    "everyone": "Show everyone",
+    "balance": "From the balance",
+    "other": "Other leave",
+    "waiting": "Not answered yet",
+    "colleague": "Away"
+  },
+  "year": {
+    "title": "{year}, month by month",
+    "month": "{month}: {days}",
+    "none": "No days off in {year} yet.",
+    "square": "One square is one day."
+  },
+  "balance": {
+    "left": "{days} left",
+    "leftTitle": "Days left in {year}",
+    "of": "out of {days} for {year}",
+    "from": "The law starts annual leave on {date}, after six months at work.",
+    "missing": "HR has to add your birthday and first day before your leave can be counted.",
+    "next": "For {year} there are {days}, from 1 January."
+  },
+  "mine": {
+    "title": "My requests",
+    "none": "You have not asked for time off yet.",
+    "answered": "{name}: “{note}”",
+    "cancel": "Cancel",
+    "cancelSure": "Yes, cancel it",
+    "cancelled": "Cancelled. The days are back in the balance.",
+    "cancelledFree": "Cancelled."
+  },
+  "requests": {
+    "title": "Answered lately, and still ahead",
+    "none": "No requests in the last month."
+  },
+  "balances": {
+    "title": "Balances for {year}",
+    "about": "Press a number to see how it was worked out.",
+    "left": "Left",
+    "entitled": "Year",
+    "taken": "Taken",
+    "planned": "Ahead",
+    "adjust": "Change",
+    "adjustFor": "Change the balance of {name}",
+    "days": "Days to add",
+    "daysHint": "Use a minus to take days away.",
+    "kind": "What is it?",
+    "carriedOver": "Days from last year",
+    "manual": "Something else",
+    "reason": "Why",
+    "reasonHint": "This stays in the history.",
+    "saved": "{name} now has {days} left.",
+    "waiting": "Waiting",
+    "person": "Name"
+  },
+  "ask": {
+    "action": "Ask for time off",
+    "record": "Record leave",
+    "title": "Ask for time off",
+    "titleFor": "Record leave for {name}",
+    "about": "The law is checked while you choose.",
+    "aboutFor": "Leave that HR records is approved at once.",
+    "who": "For whom?",
+    "kind": "What kind of leave?",
+    "more": "Other kinds of leave",
+    "days": "Which days?",
+    "daysHint": "Press a day. Press another one to make it longer.",
+    "firstDay": "Press the first day. The law sets the length.",
+    "note": "Anything to add?",
+    "noteHint": "Your manager and HR can read this.",
+    "count": "{days} of leave",
+    "none": "No day chosen yet",
+    "noneAbout": "Choose the days, and the answer shows up here.",
+    "free": "{count, plural, one {1 day in between is a day off anyway, so it is not counted.} other {{n} days in between are days off anyway, so they are not counted.}}",
+    "send": "{count, plural, one {Ask for 1 day} other {Ask for {n} days}}",
+    "sendFor": "{count, plural, one {Record 1 day} other {Record {n} days}}",
+    "sendNone": "Choose the days first",
+    "asked": "Asked for {days}. You will see the answer here.",
+    "recorded": "{name} is off for {days}.",
+    "missing": "{name}’s details come first",
+    "missingAbout": "The number of days depends on the birthday and the first day at work.",
+    "missingAction": "Fill in the details"
+  }
+}

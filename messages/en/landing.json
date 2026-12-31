@@ -1,0 +1,76 @@
+{
+  "nav": { "signIn": "Sign in" },
+  "hero": {
+    "title": "HR that shows its working",
+    "about": "Payroll, time off and labour-law deadlines for companies in Egypt that have no HR department. Every number tells you where it came from.",
+    "demo": "Open a demo company",
+    "start": "Start with your own",
+    "demoAbout": "No email needed. You get a made-up coffee company to run as you like, and it disappears after a day.",
+    "example": "An example. The person and the pay are made up.",
+    "press": "Press a number",
+    "pressAbout": "Every number with dots under it can explain itself, down to the rule in the law."
+  },
+  "rules": {
+    "ahead": "On {date}, every payslip changes",
+    "past": "On {date}, every payslip changed",
+    "about": "Insurance takes a larger share, counts more of the pay, and the minimum wage goes up. Put in a salary and see what is left of it.",
+    "pay": "Monthly pay before deductions",
+    "slide": "Slide to change the pay",
+    "low": "The law does not allow less than {minimum}.",
+    "high": "Write an amount up to {most}.",
+    "less": "{amount} less a month",
+    "more": "{amount} more a month",
+    "same": "Exactly the same",
+    "raised": "The new minimum wage is {minimum}, so this pay has to go up to it.",
+    "assumes": "For a full month, insured for the whole pay, with nothing else on the payslip.",
+    "item": "On the payslip",
+    "pays": "The company adds"
+  },
+  "leave": {
+    "title": "{leave} of leave, {away} away",
+    "free": "{away} away, and no leave used",
+    "about": "Fridays, Saturdays and public holidays cost nothing. Choose some days, and only the ones that count are filled in.",
+    "you": "Days in the calendar",
+    "chosen": "You chose",
+    "counts": "Taken from the balance",
+    "notCounted": "Free anyway",
+    "best": "Find the best break",
+    "expected": "The Cabinet confirms each holiday shortly before, and often moves it. HR changes the day once, and everyone’s leave is counted again."
+  },
+  "more": {
+    "title": "And the rest of the month",
+    "payroll": {
+      "title": "Payroll starts with what changed",
+      "about": "It sorts the month by reason: new insurance, overtime, unpaid days. You check those people, not the whole list."
+    },
+    "deadlines": {
+      "title": "Deadlines come to you",
+      "about": "Contracts that end, probation that runs out, raises that are due and papers that are missing, before they cost something."
+    },
+    "undo": {
+      "title": "Undo, instead of “Are you sure?”",
+      "about": "Nearly everything can be taken back. What cannot, such as approving a payroll, asks first."
+    },
+    "roles": {
+      "title": "Everyone sees what is theirs",
+      "about": "Employees see their own pay and leave. Managers answer requests, and never see what their team earns."
+    },
+    "arabic": {
+      "title": "Arabic is not a translation",
+      "about": "It has its own page direction, its own plurals and its own digits. Write ٣ or 3, and Rukn reads both."
+    },
+    "law": {
+      "title": "The law is one press away",
+      "about": "Leave and overtime follow Labour Law 14 of 2025, article by article, with a link to the Official Gazette."
+    }
+  },
+  "close": {
+    "title": "Open the company and press something",
+    "about": "Approve a request, give a raise, close December. Nothing you do there reaches a real person."
+  },
+  "footer": {
+    "about": "Rukn is a portfolio project by Aya Lithy, built with Claude Code, an AI agent. It is not a company, and nothing here is legal advice.",
+    "code": "Read the code",
+    "law": "Labour Law 14 of 2025"
+  }
+}

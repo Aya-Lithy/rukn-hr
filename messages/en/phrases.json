@@ -1,0 +1,156 @@
+{
+  "days": "{count, plural, =-1 {{n} day} one {1 day} other {{n} days}}",
+  "hours": "{count, plural, one {1 hour} other {{n} hours}}",
+  "quantity": {
+    "times": "× {value}",
+    "share": "× {top}/{bottom}"
+  },
+  "basic": {
+    "monthly": "Basic salary for a full month"
+  },
+  "allowances": {
+    "monthly": "Allowances for a full month"
+  },
+  "partMonth": {
+    "share": "Share of the month",
+    "note": "{days} on the job this month. The law counts every month as 30 days."
+  },
+  "overtime": {
+    "hourly": "One hour of pay",
+    "hourlyNote": "{monthly} a month, divided by 30 days of 8 hours.",
+    "day": "A daytime hour is paid 35% more",
+    "night": "A night hour is paid 70% more",
+    "hours": "Hours worked"
+  },
+  "insurance": {
+    "wage": "Pay that counts for insurance",
+    "overCeiling": "The pay is {wage}, but in {year} no more than {ceiling} is counted.",
+    "underFloor": "The pay is {wage}, but in {year} no less than {floor} is counted.",
+    "withinLimits": "Under the {year} ceiling of {ceiling}, so all of it counts.",
+    "covered": "This month’s pay covers",
+    "notCovered": "The share is {due}, more than was earned. The other {rest} is not taken from the pay. Settle it with the insurance office.",
+    "employeeShare": "Employee share",
+    "employerShare": "Company share",
+    "employeeParts": "{pension} for the pension, {endOfService} for the end of service, {health} for health.",
+    "employerParts": "{pension} for the pension, {endOfService} for the end of service, {health} for health, {injuries} for work injuries, {unemployment} for unemployment."
+  },
+  "tax": {
+    "soFar": "Taxable pay, this year so far",
+    "month": "Taxable pay this month",
+    "afterInsurance": "Gross pay, after social insurance.",
+    "asYear": "As if it went on for a full year",
+    "asYearNote": "{days} so far, out of 360.",
+    "exemption": "Personal exemption",
+    "exemptionDisability": "Half as much again for a person with a disability.",
+    "firstSlice": "First {amount} at {rate}",
+    "slice": "Next {amount} at {rate}",
+    "shareOfYear": "Share of the year so far",
+    "shareOfYearNote": "The slices add up to {tax} for a full year.",
+    "alreadyPaid": "Tax already paid this year",
+    "paidAhead": "More was already paid than is due so far, so this month takes nothing."
+  },
+  "bonus": {
+    "given": "Bonus this month"
+  },
+  "unpaid": {
+    "daily": "One day of pay",
+    "dailyNote": "{monthly} a month, divided by 30 days.",
+    "days": "Unpaid days"
+  },
+  "martyrs": {
+    "gross": "Gross pay",
+    "rate": "5 in every 10,000"
+  },
+  "advance": {
+    "agreed": "Agreed repayment",
+    "limited": "The law takes back no more than a tenth of the pay in one month: {limit}.",
+    "notCovered": "Only {limit} of this month’s pay is left."
+  },
+  "leave": {
+    "basis": {
+      "firstYear": "First year at work: {perYear} a year",
+      "standard": "From the second year: {perYear} a year",
+      "tenYears": "After ten years at work: {perYear} a year",
+      "overFifty": "From the age of 50: {perYear} a year",
+      "disability": "With a disability: {perYear} a year"
+    },
+    "period": "From {from} to {to}.",
+    "hazard": "This includes {extra} for hazardous work.",
+    "companyExtra": "This includes {extra} that the company adds to the law.",
+    "roundedUp": "Rounded up to a whole day, in the employee’s favour.",
+    "entitled": "Leave for {year}",
+    "carriedOver": "Brought over from last year",
+    "adjusted": "Changed by HR",
+    "taken": "Already taken",
+    "planned": "Approved and still ahead",
+    "waiting": "Waiting for an answer"
+  },
+  "check": {
+    "order": "The last day is before the first day.",
+    "tooLong": "That is more than two years. Check the last day.",
+    "empty": "All these days are already days off. There is nothing to ask for.",
+    "overlap": "There is already a request that covers {date}.",
+    "beforeHire": "The first day at work was {date}.",
+    "afterEnd": "The last day at work is {date}.",
+    "balanceEnough": "{asked} from the {year} balance. {after} left after that.",
+    "balanceShort": "This needs {asked}, and the {year} balance has {left}.",
+    "sixMonths": "The law starts annual leave after six months at work, on {date}. The company may still agree.",
+    "casualLengthOk": "Casual leave is {max} at a time at most.",
+    "casualLength": "Casual leave is {max} at a time at most. Choose fewer days, or annual leave.",
+    "casualYearOk": "{used} of casual leave used in {year}, out of {max}.",
+    "casualYear": "Casual leave is {max} a year at most. Already used in {year}: {used}.",
+    "certificate": "The insurance office pays sick leave, and it needs a medical certificate.",
+    "mothers": "Maternity leave is for mothers.",
+    "threeTimes": "The law gives this leave three times, and all three are used.",
+    "maternityFull": "The full four months, until {date}.",
+    "maternityLength": "The law gives four months, until {date}.",
+    "afterBirth": "At least {min} of it must come after the birth.",
+    "fathers": "This leave is for fathers.",
+    "birthLength": "The law gives one day for a birth. Add annual leave for more.",
+    "birthFree": "A free day. It does not come out of the balance.",
+    "hajjService": "The law gives Hajj leave after five years at work, on {date}.",
+    "hajjOnce": "The law gives Hajj leave once, and it is already used.",
+    "hajjFree": "One free month. It does not come out of the balance.",
+    "hajjLength": "Hajj leave is one month at most.",
+    "examFree": "Free on exam days. It does not come out of the balance.",
+    "examNotice": "The law asks for {notice} of notice before an exam. The company may still agree.",
+    "unpaid": "The pay for {count} will come off that month’s salary."
+  },
+  "deadline": {
+    "minimumWage": "Earns {pay}. The legal minimum is {minimum}, so {missing} is missing.",
+    "probation": "Probation ends on {date}. After that day the person is hired for good.",
+    "probationPassed": "Probation ended on {date}. By law this person is now a permanent employee.",
+    "contract": "The contract ends on {date}. If the work goes on, it becomes open-ended.",
+    "contractPassed": "The contract ended on {date} and the work went on, so by law it is now open-ended.",
+    "raise": "The last raise was on {since}. The law wants at least {raise} more a month, every year.",
+    "firstRaise": "No raise is recorded since the first day, {since}. The law wants at least {raise} more a month, every year.",
+    "rest": "Took {taken} of leave this year. The law wants at least {minimum}.",
+    "restInARow": "Took {taken} of leave, but never {inARow} in a row. The law wants that once a year.",
+    "file": "{count, plural, one {One paper is} other {{n} papers are}} missing from the file."
+  },
+  "law": {
+    "labour": "Labour Law 14 of 2025, article {article}",
+    "insurance": "Social Insurance Law 148 of 2019",
+    "incomeTax": "Income Tax Law 91 of 2005, article {article}",
+    "taxMethod": "Tax Authority guide to salary tax",
+    "martyrsFund": "Martyrs’ Fund Law 16 of 2018",
+    "minimumWage": "National Wages Council decision"
+  },
+  "line": {
+    "basic": "Basic salary",
+    "allowances": "Allowances",
+    "overtimeDay": "Overtime by day",
+    "overtimeNight": "Overtime by night",
+    "bonus": "Bonus",
+    "unpaid": "Unpaid days",
+    "insurance": "Social insurance",
+    "tax": "Salary tax",
+    "martyrs": "Martyrs’ Fund",
+    "advance": "Advance paid back",
+    "employerInsurance": "Insurance the company pays"
+  },
+  "where": {
+    "employees": "Taken from the people",
+    "company": "Added by the company"
+  }
+}

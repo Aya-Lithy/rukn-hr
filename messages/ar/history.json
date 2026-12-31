@@ -1,0 +1,74 @@
+{
+  "title": "السجل",
+  "heading": "ماذا حدث، ومن فعله",
+  "of": "ماذا حدث مع {name}",
+  "about": "يكتب ركن هذا السجل وحده، ولا يستطيع أحد تغييره.",
+  "all": "كل التغييرات",
+  "older": "عرض الأقدم",
+  "newest": "العودة إلى الأحدث",
+  "none": "لم يحدث شيء بعد.",
+  "yesterday": "أمس",
+  "someone": "شخص ترك العمل",
+  "roles": {
+    "admin": "شؤون العاملين",
+    "manager": "إدارة فريق",
+    "employee": "حساب شخصي"
+  },
+  "items": {
+    "bonus": "مكافأة",
+    "overtimeDay": "ساعات إضافية نهارية",
+    "overtimeNight": "ساعات إضافية ليلية",
+    "advance": "خصم سلفة"
+  },
+  "leave": "{kind}، {days}، {range}",
+  "events": {
+    "company": {
+      "created": "فتح حساب الشركة في ركن.",
+      "updated": "تغيير إعدادات الشركة."
+    },
+    "holiday": {
+      "yearAdded": "إضافة عطلات {year} ذات الموعد الثابت إلى التقويم. تُضاف العطلات الأخرى عند إعلانها.",
+      "added": "إضافة عطلة: {holiday}، {day}.",
+      "confirmed": "تأكيد عطلة {holiday} يوم {day}.",
+      "moved": "نقل عطلة {holiday} من {day} إلى {to}.",
+      "removed": "حذف عطلة {holiday}، {day}.",
+      "changeUndone": "التراجع عن تغيير عطلة {holiday}."
+    },
+    "person": {
+      "added": "انضمام <b>{name}</b> إلى الشركة.",
+      "updated": "تعديل بيانات <b>{name}</b>.",
+      "confirmed": "تثبيت <b>{name}</b> بعد فترة الاختبار.",
+      "contractRenewed": "تجديد عقد <b>{name}</b> حتى {until}.",
+      "contractOpen": "عقد <b>{name}</b> أصبح غير محدد المدة.",
+      "fileReceived": "ورقة جديدة في ملف <b>{name}</b>: {paper}.",
+      "fileTakenBack": "عودة ورقة إلى النواقص في ملف <b>{name}</b>: {paper}.",
+      "left": "تحديد آخر يوم عمل لـ <b>{name}</b>: {date}.",
+      "returned": "استمرار <b>{name}</b> في العمل بعد إلغاء آخر يوم.",
+      "changeUndone": "التراجع عن تغيير يخص <b>{name}</b>."
+    },
+    "access": {
+      "invited": "دعوة <b>{name}</b> إلى ركن، والصلاحية: {role}.",
+      "joined": "اختيار كلمة مرور جديدة عن طريق رابط: <b>{name}</b>.",
+      "changed": "صلاحية <b>{name}</b> في ركن الآن: {role}.",
+      "removed": "إلغاء دخول <b>{name}</b> إلى ركن."
+    },
+    "pay": {
+      "set": "تحديد مرتب <b>{name}</b>: {pay} من {from}.",
+      "changed": "تغيير مرتب <b>{name}</b> من {before} إلى {pay}، بداية من {from}.",
+      "changeUndone": "التراجع عن تغيير مرتب <b>{name}</b> من {from}.",
+      "itemSet": "{item} لـ <b>{name}</b> في {month}: {value}."
+    },
+    "payroll": {
+      "approved": "اعتماد مرتبات {month}: {people}، بصافي {net}."
+    },
+    "leave": {
+      "asked": "طلب إجازة من <b>{name}</b>: {leave}.",
+      "recorded": "تسجيل إجازة لـ <b>{name}</b>: {leave}.",
+      "approved": "الموافقة على إجازة <b>{name}</b>: {leave}.",
+      "declined": "رفض إجازة <b>{name}</b>: {leave}.",
+      "reopened": "عودة طلب <b>{name}</b> إلى الانتظار: {leave}.",
+      "cancelled": "إلغاء إجازة <b>{name}</b>: {leave}.",
+      "adjusted": "تغيير رصيد <b>{name}</b> لسنة {year} بمقدار {adjusted}."
+    }
+  }
+}

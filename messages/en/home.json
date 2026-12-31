@@ -1,0 +1,73 @@
+{
+  "title": "Home",
+  "hello": {
+    "morning": "Good morning, {name}",
+    "afternoon": "Good afternoon, {name}",
+    "evening": "Good evening, {name}"
+  },
+  "now": {
+    "both": "{count, plural, one {1 request is} other {{n} requests are}} waiting for you, and {month} is ready to approve.",
+    "requests": "{count, plural, one {1 request is} other {{n} requests are}} waiting for you.",
+    "payroll": "{month} is ready to approve. No requests are waiting.",
+    "nothing": "Nothing is waiting for you.",
+    "onLeave": "You are on leave until {date}. Enjoy it.",
+    "asked": "Your request for {days} is waiting for an answer.",
+    "holidayToday": "Today is a holiday: {name}.",
+    "holiday": "The next holiday is {name}, {when}."
+  },
+  "law": {
+    "from": "New rules from {date}",
+    "since": "New rules since {date}",
+    "below": "{count, plural, one {1 person is} other {{n} people are}} under the new minimum of {minimum}",
+    "belowNone": "Nobody here is under the new minimum of {minimum}.",
+    "earns": "{name}, {pay}",
+    "insurance": "The new insurance takes {employees} more a month from {people}, and costs the company {company} more.",
+    "see": "See {month}, person by person"
+  },
+  "payroll": {
+    "title": "{month} payroll",
+    "net": "Net pay for {people}",
+    "changed": "{count, plural, =0 {The same as last month for everyone} one {1 person gets a different amount than last month} other {{n} people get a different amount than last month}}",
+    "readyFrom": "You can approve it from {date}.",
+    "open": "Look through {month}"
+  },
+  "deadlines": {
+    "title": "Deadlines",
+    "all": "{count, plural, one {See it} other {See all {n}}}",
+    "none": "No deadlines in the next two months."
+  },
+  "steps": {
+    "title": "Three steps to the first payroll",
+    "about": "Take them in any order. Everything can be changed later.",
+    "details": "Add your own pay and details",
+    "detailsWhy": "You are on the payroll too.",
+    "people": "Add the first person",
+    "peopleWhy": "A national ID fills in the birthday and more.",
+    "holidays": "Check the days off",
+    "holidaysWhy": "Weekly rest days and public holidays decide how leave is counted.",
+    "done": "Done"
+  },
+  "rulesEnd": {
+    "title": "Rukn’s rules are checked until {month}",
+    "about": "After that month, pay is worked out with the last known rules. Check for new decisions before you approve."
+  },
+  "away": {
+    "title": "Away today",
+    "nobody": "Nobody is on leave today.",
+    "until": "until {date}"
+  },
+  "holidays": {
+    "title": "Next holidays",
+    "none": "No holidays are planned yet.",
+    "expected": "Expected. The Cabinet confirms the day."
+  },
+  "leave": {
+    "title": "Your time off"
+  },
+  "payslip": {
+    "title": "Your latest payslip",
+    "none": "Your first payslip shows up here once HR approves a month.",
+    "open": "See how {month} was worked out"
+  },
+  "waitingTitle": "Waiting for your answer"
+}

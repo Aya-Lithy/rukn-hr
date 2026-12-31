@@ -1,0 +1,52 @@
+{
+  "rukn": "Rukn",
+  "currency": "EGP",
+  "save": "Save",
+  "cancel": "Cancel",
+  "close": "Close",
+  "undo": "Undo",
+  "undone": "Undone.",
+  "add": "Add",
+  "optional": "optional",
+  "search": "Search",
+  "print": "Print",
+  "all": "All",
+  "today": "Today",
+  "inDays": "{count, plural, =0 {today} =1 {tomorrow} other {in {n} days}}",
+  "daysAgo": "{count, plural, =0 {today} =1 {yesterday} other {{n} days ago}}",
+  "people": "{count, plural, one {1 person} other {{n} people}}",
+  "days": "{count, plural, =-1 {{n} day} one {1 day} other {{n} days}}",
+  "tryAgain": "Try again",
+  "required": "Fill this in.",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "newTab": "opens in a new tab",
+  "notifications": "Messages",
+  "why": {
+    "ask": "Why this number?",
+    "region": "The working behind {title}"
+  },
+  "date": {
+    "day": "Day",
+    "month": "Month",
+    "year": "Year"
+  },
+  "notNumber": "Write a number here.",
+  "dayOff": "day off",
+  "dayTaken": "already in a request",
+  "years": "{count, plural, one {1 year} other {{n} years}}",
+  "months": "{count, plural, one {1 month} other {{n} months}}",
+  "saved": "Saved.",
+  "show": "Show",
+  "hide": "Hide",
+  "checkForm": "{count, plural, one {One thing needs another look.} other {{n} things need another look.}}",
+  "lost": {
+    "title": "There is nothing here",
+    "about": "The address may be wrong, or it leads to something that you may not see.",
+    "home": "Go to the start"
+  },
+  "crash": {
+    "title": "This page broke",
+    "about": "It is our mistake, not yours. Nothing you saved is lost."
+  }
+}

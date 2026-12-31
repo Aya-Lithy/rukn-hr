@@ -1,0 +1,219 @@
+{
+  "title": "Payroll",
+  "status": {
+    "approved": "Approved",
+    "open": "Open",
+    "preview": "Preview"
+  },
+  "gross": "Gross pay",
+  "net": "Net pay",
+  "deductions": "Deductions",
+  "earnings": "Earnings",
+  "cost": "Cost to the company",
+  "change": {
+    "since": "What changed since {month}",
+    "total": "Difference in net pay",
+    "note": "Each line is what reaches the bank account, after tax and insurance.",
+    "same": "The same net pay as in {month}.",
+    "new": "The first payslip here, so there is nothing to compare it with yet.",
+    "more": "{amount} more than in {month}",
+    "less": "{amount} less than in {month}",
+    "reasons": {
+      "pay": "Salary",
+      "exemption": "Tax exemption",
+      "partMonth": "Part of a month",
+      "unpaid": "Unpaid days",
+      "overtime": "Overtime",
+      "bonus": "Bonus",
+      "advance": "Advance",
+      "taxToDate": "Tax for the year so far",
+      "insuranceLimits": "New insurance limits",
+      "insuranceRate": "New insurance rate",
+      "taxRules": "New tax rules",
+      "starts": "New on the payroll",
+      "leaves": "No longer on the payroll",
+      "rounding": "Rounding"
+    },
+    "about": {
+      "pay": {
+        "up": "The salary went up.",
+        "down": "The salary went down."
+      },
+      "exemption": {
+        "up": "The part of the pay that is free of tax is bigger now.",
+        "down": "The part of the pay that is free of tax is smaller now."
+      },
+      "partMonth": {
+        "up": "Last month was only part of a month.",
+        "down": "This is only part of a month."
+      },
+      "unpaid": {
+        "up": "Fewer unpaid days than last month.",
+        "down": "More unpaid days than last month."
+      },
+      "overtime": {
+        "up": "More overtime than last month.",
+        "down": "Less overtime than last month."
+      },
+      "bonus": {
+        "up": "A bigger bonus than last month.",
+        "down": "A smaller bonus than last month."
+      },
+      "advance": {
+        "up": "Less of the advance is paid back.",
+        "down": "Part of an advance is paid back."
+      },
+      "taxToDate": {
+        "up": "Tax follows the whole year, so an unusual month moves it a little.",
+        "down": "Tax follows the whole year, so an unusual month moves it a little."
+      },
+      "insuranceLimits": {
+        "up": "The law moved the lowest and the highest pay that insurance counts.",
+        "down": "The law moved the lowest and the highest pay that insurance counts."
+      },
+      "insuranceRate": {
+        "up": "The law changed the employee share.",
+        "down": "The law raised the employee share."
+      },
+      "taxRules": {
+        "up": "The tax law changed.",
+        "down": "The tax law changed."
+      },
+      "rounding": "Tax follows the year so far and is rounded to a piaster every month."
+    }
+  },
+  "slip": {
+    "title": "Payslip, {month}",
+    "mine": "My payslip",
+    "number": "Employee {n}",
+    "since": "Here since {date}",
+    "sentence": {
+      "approved": "{amount} {currency} for {month}.",
+      "open": "{amount} {currency} for {month}, once it is approved.",
+      "preview": "{amount} {currency} for {month}, if nothing changes."
+    },
+    "hint": "Every underlined number can explain itself. Press one.",
+    "itWas": "In {month} it was {amount}.",
+    "itWasSame": "The same as in {month}.",
+    "itWasNone": "There was none in {month}.",
+    "netIs": "What reaches the bank account.",
+    "companyPays": "On top of this, the company pays",
+    "yearSoFar": "{year} so far",
+    "yearNote": "{count, plural, one {1 month} other {{n} months}} in Rukn",
+    "months": "Months",
+    "edit": "Add to this month",
+    "back": "{month} payroll",
+    "allMine": "My payslips"
+  },
+  "extras": {
+    "title": "{name}, {month}",
+    "about": "These belong to this month only. The salary itself is on the profile.",
+    "bonus": "Bonus",
+    "overtimeDay": "Overtime hours by day",
+    "overtimeDayHint": "Paid 35% more than a normal hour.",
+    "overtimeNight": "Overtime hours by night",
+    "overtimeNightHint": "Paid 70% more than a normal hour.",
+    "advance": "Advance to take back",
+    "advanceHint": "The law allows a tenth of the pay at most: {limit}.",
+    "hours": "hours",
+    "saved": "{name} now gets {amount} for {month}."
+  },
+  "currency": "EGP",
+  "insurance": "Social insurance",
+  "tax": "Salary tax",
+  "months": {
+    "open": "Open {month}",
+    "name": "Month",
+    "people": "People",
+    "net": "Net pay",
+    "cost": "Company cost",
+    "list": "All months",
+    "empty": "The first month will show up here.",
+    "noOne": "Add the first person, and their pay shows up here.",
+    "about": {
+      "ready": "Net pay for {people}: {net}. Look it through, then approve it.",
+      "early": "Net pay for {people} so far: {net}. You can approve it from {date}."
+    }
+  },
+  "run": {
+    "title": {
+      "approved": "{month} is approved",
+      "ready": "{month} is ready to approve",
+      "early": "{month} is still open",
+      "preview": "{month}, if nothing changes"
+    },
+    "about": "Net pay for {people}: {net}. With insurance on top, the month costs the company {cost}.",
+    "empty": "Nobody was on the payroll this month. Approve it anyway, because the next month waits for it.",
+    "approvedBy": "{name} approved it on {when}.",
+    "approvedOn": "It was approved on {when}.",
+    "readyFrom": "You can approve it from {date}.",
+    "afterOthers": "It can be approved after {month}.",
+    "approve": "Approve {month}",
+    "sheet": "Download sheet",
+    "all": "All months",
+    "dialog": {
+      "title": "Approve {month}?",
+      "about": "This closes the month for good. Nobody can change it afterwards, not even HR, and everyone can open their own payslip.",
+      "confirm": "Approve and close {month}"
+    },
+    "done": "{month} is approved. The payslips are ready: {people}.",
+    "doneEmpty": "{month} is approved.",
+    "columns": {
+      "person": "Name",
+      "change": "Change"
+    },
+    "show": "Show",
+    "everyone": "Everyone",
+    "changed": "Changed",
+    "find": "Find a name",
+    "nobody": "Nobody here matches.",
+    "isNew": "New",
+    "total": "Total",
+    "noChange": "The same",
+    "left": "No longer on the payroll: {names}.",
+    "reasons": {
+      "title": "What changed since {month}",
+      "about": "Press a reason to see only those people.",
+      "none": "Nobody’s pay changed since {month}.",
+      "all": "Show everyone again",
+      "first": "This is the first month in Rukn, so there is nothing to compare it with."
+    },
+    "where": {
+      "title": "Where the money goes",
+      "people": "To the people",
+      "insurance": "To the insurance office",
+      "tax": "To the tax authority",
+      "martyrs": "To the Martyrs’ Fund",
+      "advance": "Kept for advances",
+      "total": "Cost to the company"
+    },
+    "minimum": {
+      "title": "{count, plural, one {1 person is} other {{n} people are}} under the legal minimum of {minimum}",
+      "about": "{names}. The law wants this fixed by {date}.",
+      "raise": "{count, plural, one {Raise this person} other {Raise all {n}}} to {minimum}",
+      "raised": "{count, plural, one {1 person now gets} other {{n} people now get}} {minimum} from {date}."
+    }
+  },
+  "mine": {
+    "title": "{amount} EGP for {month}",
+    "none": "Your first payslip will show up here",
+    "noneAbout": "HR approves the month first, usually in its last days.",
+    "about": "Your latest payslip. Press any number on it to see where it comes from.",
+    "open": "Open the payslip",
+    "list": "Earlier months",
+    "next": "{month} shows up here once HR approves it."
+  },
+  "sheet": {
+    "number": "No.",
+    "nameEn": "Name (English)",
+    "nameAr": "Name (Arabic)",
+    "gross": "Gross pay",
+    "insurance": "Social insurance",
+    "tax": "Salary tax",
+    "martyrs": "Martyrs’ Fund",
+    "advance": "Advance",
+    "net": "Net pay",
+    "company": "Company insurance",
+    "cost": "Company cost"
+  }
+}

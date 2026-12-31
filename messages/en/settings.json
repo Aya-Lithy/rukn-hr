@@ -1,0 +1,116 @@
+{
+  "title": "Settings",
+  "nobody": "Nobody matches “{text}”.",
+  "views": {
+    "label": "Settings",
+    "company": "Company",
+    "holidays": "Public holidays",
+    "access": "Who can sign in"
+  },
+  "recounted": "{count, plural, one {The booked leave of 1 person counts differently now.} other {The booked leave of {n} people counts differently now.}}",
+  "company": {
+    "heading": "{count, plural, one {{days} is the day off} other {{days} are days off}}",
+    "about": "These rules count for everyone at {company}.",
+    "title": "The company",
+    "nameEn": "Name in English",
+    "nameAr": "Name in Arabic",
+    "nameBad": "Fill in at least one of the two.",
+    "rest": "Days off every week",
+    "restHint": "Leave does not use up these days. The law asks for at least one.",
+    "restBad": "Choose one, two or three days.",
+    "extra": "Extra days of leave a year",
+    "extraHint": "For everyone, on top of what the law gives.",
+    "extraBad": "Write a number from 0 to 30.",
+    "unsaved": "Not saved yet",
+    "reset": "Take back"
+  },
+  "holidays": {
+    "heading": "Next day off: {holiday}, {when}",
+    "none": "No holidays ahead",
+    "about": "The Cabinet announces each holiday shortly before, and often moves it to a Thursday. Confirm the day here, and Rukn counts everyone’s leave again.",
+    "title": "The days ahead",
+    "add": "Add a day off",
+    "expected": "Expected",
+    "confirmed": "Confirmed",
+    "confirm": "Confirm",
+    "confirmFor": "Confirm {holiday}",
+    "more": "More about {holiday}",
+    "move": "Change the day",
+    "remove": "Remove",
+    "settle": {
+      "title": "When is {holiday}?",
+      "choose": "Choose the day",
+      "chooseMany": "Choose the days",
+      "expected": "As the calendar expects",
+      "now": "As it is now",
+      "thursday": "The Thursday of that week",
+      "other": "On another day",
+      "otherMany": "On other days",
+      "day": "Day",
+      "firstDay": "First day",
+      "result": "That is {day}.",
+      "bad": "Choose a day that is still ahead."
+    },
+    "new": {
+      "title": "Add a day off",
+      "about": "For a holiday the Cabinet adds, or a day the company gives to everyone.",
+      "nameEn": "Name in English",
+      "nameAr": "Name in Arabic",
+      "day": "Day",
+      "save": "Add"
+    },
+    "saved": {
+      "added": "{holiday} is a day off now: {day}.",
+      "settled": "{holiday} is on {day}.",
+      "removed": "{holiday} is a normal day now."
+    }
+  },
+  "access": {
+    "heading": "{count, plural, one {1 person can sign in} other {{n} people can sign in}}",
+    "about": "Employees see only their own pay and time off. Managers also answer requests from their team. HR sees everything.",
+    "title": "People and their access",
+    "person": "Name",
+    "role": "Access",
+    "actions": "Change",
+    "groups": { "in": "Can sign in", "invited": "Invited", "out": "Cannot sign in yet" },
+    "you": "You",
+    "expires": "The link works until {date}",
+    "invite": "Invite",
+    "inviteFor": "Invite {name}",
+    "again": "New link",
+    "againFor": "New link for {name}",
+    "more": "Access of {name}",
+    "may": "What they may do",
+    "lost": "New link, for a lost password",
+    "remove": "Take the access away",
+    "roles": {
+      "admin": { "name": "HR", "about": "Runs people, leave and payroll for everyone." },
+      "manager": {
+        "name": "Manager",
+        "about": "Also answers requests from their own team, without seeing their pay."
+      },
+      "employee": { "name": "Employee", "about": "Sees their own pay and time off, and asks for leave." }
+    },
+    "changed": "{name} now has this access: {role}.",
+    "removed": "{name} can no longer sign in.",
+    "removing": {
+      "title": "Take the access of {name} away?",
+      "about": "They are signed out at once. Their pay, leave and history stay. To let them in again, send a new link.",
+      "save": "Take it away"
+    },
+    "dialog": {
+      "title": "Invite {name}",
+      "about": "Rukn makes a link, and you send it yourself, the way you two already talk.",
+      "what": "What may {name} do?",
+      "make": "Make the link",
+      "ready": "The link for {name} is ready",
+      "once": "It works once, until {date}. Rukn keeps no copy of it, so send it now.",
+      "link": "Link",
+      "copy": "Copy the link",
+      "copied": "Copied",
+      "whatsapp": "Send on WhatsApp",
+      "done": "Done",
+      "message": "Hello {name}, this is your link to {company} on Rukn. You will find your payslips there, and you can ask for time off: {link}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "kinds": {
+    "annual": "Annual leave",
+    "casual": "Casual leave",
+    "sick": "Sick leave",
+    "maternity": "Maternity leave",
+    "birth": "Birth of a child",
+    "hajj": "Hajj leave",
+    "exam": "Exam leave",
+    "unpaid": "Unpaid leave",
+    "away": "Away"
+  },
+  "about": {
+    "annual": "Planned days off, from the balance.",
+    "casual": "For something sudden. Also from the balance.",
+    "sick": "With a medical certificate. Not from the balance.",
+    "maternity": "Four months, up to three times.",
+    "birth": "One day for the father, up to three times.",
+    "hajj": "One month, once, after five years at work.",
+    "exam": "For exam days. Not from the balance.",
+    "unpaid": "Days without pay."
+  },
+  "status": {
+    "waiting": "Waiting",
+    "approved": "Approved",
+    "declined": "Declined",
+    "cancelled": "Cancelled"
+  }
+}

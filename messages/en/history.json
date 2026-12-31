@@ -1,0 +1,74 @@
+{
+  "title": "History",
+  "heading": "What happened, and who did it",
+  "of": "What happened with {name}",
+  "about": "Rukn writes this down by itself. Nobody can change it.",
+  "all": "All changes",
+  "older": "Show older",
+  "newest": "Back to the newest",
+  "none": "Nothing has happened yet.",
+  "yesterday": "Yesterday",
+  "someone": "Someone who has left",
+  "roles": {
+    "admin": "HR",
+    "manager": "manager",
+    "employee": "employee"
+  },
+  "items": {
+    "bonus": "Bonus",
+    "overtimeDay": "Overtime by day",
+    "overtimeNight": "Overtime by night",
+    "advance": "Advance to take back"
+  },
+  "leave": "{kind}, {days}, {range}",
+  "events": {
+    "company": {
+      "created": "The company opened its account in Rukn.",
+      "updated": "The company settings changed."
+    },
+    "holiday": {
+      "yearAdded": "The fixed holidays of {year} are in the calendar now. The others follow when they are announced.",
+      "added": "{holiday} is now a day off: {day}.",
+      "confirmed": "{holiday} is confirmed for {day}.",
+      "moved": "{holiday} moved from {day} to {to}.",
+      "removed": "{holiday}, {day}, is no longer a day off.",
+      "changeUndone": "A change to {holiday} was undone."
+    },
+    "person": {
+      "added": "<b>{name}</b> joined the company.",
+      "updated": "The details of <b>{name}</b> changed.",
+      "confirmed": "<b>{name}</b> passed probation.",
+      "contractRenewed": "The contract of <b>{name}</b> now ends on {until}.",
+      "contractOpen": "The contract of <b>{name}</b> no longer has an end date.",
+      "fileReceived": "A paper arrived for <b>{name}</b>: {paper}.",
+      "fileTakenBack": "A paper of <b>{name}</b> is missing again: {paper}.",
+      "left": "The last day of <b>{name}</b> is {date}.",
+      "returned": "<b>{name}</b> stays. The last day was taken back.",
+      "changeUndone": "A change for <b>{name}</b> was undone."
+    },
+    "access": {
+      "invited": "<b>{name}</b> was invited to Rukn as {role}.",
+      "joined": "<b>{name}</b> used a link to choose a password.",
+      "changed": "<b>{name}</b> now uses Rukn as {role}.",
+      "removed": "<b>{name}</b> can no longer sign in."
+    },
+    "pay": {
+      "set": "The pay of <b>{name}</b> is {pay} from {from}.",
+      "changed": "The pay of <b>{name}</b> goes from {before} to {pay} on {from}.",
+      "changeUndone": "A change of pay for <b>{name}</b> from {from} was undone.",
+      "itemSet": "{item} for <b>{name}</b> in {month}: {value}."
+    },
+    "payroll": {
+      "approved": "The payroll for {month} was approved: {people}, {net} in total."
+    },
+    "leave": {
+      "asked": "<b>{name}</b> asked for time off: {leave}.",
+      "recorded": "Leave was recorded for <b>{name}</b>: {leave}.",
+      "approved": "Leave approved for <b>{name}</b>: {leave}.",
+      "declined": "Leave declined for <b>{name}</b>: {leave}.",
+      "reopened": "The request of <b>{name}</b> waits again: {leave}.",
+      "cancelled": "Leave cancelled for <b>{name}</b>: {leave}.",
+      "adjusted": "The {year} balance of <b>{name}</b> changed by {adjusted}."
+    }
+  }
+}

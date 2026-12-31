@@ -1,0 +1,11 @@
+{
+  "newRules": "New rules",
+  "from": "From {date}",
+  "was": "was",
+  "becomes": "becomes",
+  "rules": {
+    "insuranceRate": "Insurance taken from the employee",
+    "insuranceCeiling": "Highest pay that insurance counts",
+    "minimumWage": "Legal minimum wage"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "rukn": "ركن",
+  "currency": "جنيه",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "close": "إغلاق",
+  "undo": "تراجع",
+  "undone": "تم التراجع.",
+  "add": "إضافة",
+  "optional": "اختياري",
+  "search": "بحث",
+  "print": "طباعة",
+  "all": "الكل",
+  "today": "اليوم",
+  "inDays": "{count, plural, =0 {اليوم} =1 {غدًا} two {بعد يومين} few {بعد {n} أيام} many {بعد {n} يومًا} other {بعد {n} يوم}}",
+  "daysAgo": "{count, plural, =0 {اليوم} =1 {أمس} two {منذ يومين} few {منذ {n} أيام} many {منذ {n} يومًا} other {منذ {n} يوم}}",
+  "people": "{count, plural, zero {لا أحد} one {شخص واحد} two {شخصان} few {{n} أشخاص} many {{n} شخصًا} other {{n} شخص}}",
+  "days": "{count, plural, =-1 {{n} يوم} =-2 {{n} يوم} zero {صفر يوم} one {يوم واحد} two {يومان} few {{n} أيام} many {{n} يومًا} other {{n} يوم}}",
+  "tryAgain": "حاول مرة أخرى",
+  "required": "هذه الخانة مطلوبة.",
+  "previousMonth": "الشهر السابق",
+  "nextMonth": "الشهر التالي",
+  "newTab": "يفتح في صفحة جديدة",
+  "notifications": "الرسائل",
+  "why": {
+    "ask": "من أين جاء الرقم؟",
+    "region": "حساب {title}"
+  },
+  "date": {
+    "day": "اليوم",
+    "month": "الشهر",
+    "year": "السنة"
+  },
+  "notNumber": "اكتب رقمًا هنا.",
+  "dayOff": "يوم راحة",
+  "dayTaken": "في طلب سابق",
+  "years": "{count, plural, one {سنة} two {سنتان} few {{n} سنوات} many {{n} سنة} other {{n} سنة}}",
+  "months": "{count, plural, one {شهر} two {شهران} few {{n} أشهر} many {{n} شهرًا} other {{n} شهر}}",
+  "saved": "تم الحفظ.",
+  "show": "إظهار",
+  "hide": "إخفاء",
+  "checkForm": "{count, plural, one {خانة واحدة تحتاج إلى مراجعة.} two {خانتان تحتاجان إلى مراجعة.} few {{n} خانات تحتاج إلى مراجعة.} many {{n} خانة تحتاج إلى مراجعة.} other {{n} خانة تحتاج إلى مراجعة.}}",
+  "lost": {
+    "title": "لا يوجد شيء هنا",
+    "about": "قد يكون العنوان غير صحيح، أو يؤدي إلى شيء ليست لديك صلاحية لرؤيته.",
+    "home": "إلى البداية"
+  },
+  "crash": {
+    "title": "تعطلت هذه الصفحة",
+    "about": "الخطأ منا وليس منك. كل ما حفظته ما زال موجودًا."
+  }
+}

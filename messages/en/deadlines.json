@@ -1,0 +1,55 @@
+{
+  "title": "Deadlines",
+  "kinds": {
+    "minimumWage": "Under the minimum wage",
+    "probation": "End of probation",
+    "contract": "End of contract",
+    "raise": "Yearly raise",
+    "rest": "Yearly rest",
+    "file": "Papers for the file"
+  },
+  "late": "{count, plural, one {1 day late} other {{n} days late}}",
+  "since": "since {month}",
+  "page": {
+    "late": "{count, plural, one {1 thing is late} other {{n} things are late}}",
+    "soon": "{count, plural, one {1 thing to do in the next 30 days} other {{n} things to do in the next 30 days}}",
+    "alsoSoon": "{count, plural, one {1 more comes up in the next 30 days.} other {{n} more come up in the next 30 days.}}",
+    "notLate": "Nothing is late yet.",
+    "calm": "Nothing needs you now",
+    "calmAbout": "Rukn watches probation, contracts, raises, yearly rest and papers. It tells you here before a date passes."
+  },
+  "groups": {
+    "overdue": "Late",
+    "soon": "In the next 30 days",
+    "later": "Later"
+  },
+  "actions": {
+    "raiseTo": "Raise to {amount}",
+    "raised": "{name} earns {amount} from {month}.",
+    "giveRaise": "Give a raise",
+    "keep": "Keep {name}",
+    "kept": "{name} has passed probation.",
+    "letGo": "Set a last day",
+    "renew": "Renew",
+    "renewedUntil": "The contract of {name} now ends on {date}.",
+    "renewedOpen": "The contract of {name} no longer has an end date.",
+    "leave": "Record leave",
+    "papers": "Press what has arrived:",
+    "complete": "The file of {name} is complete.",
+    "minimumAbout": "The new minimum is {minimum} a month from {date}."
+  },
+  "renew": {
+    "title": "Contract of {name}",
+    "ends": "It ends on {date}.",
+    "ended": "It ended on {date}, and the work went on. By law it already has no end date.",
+    "choose": "What comes next?",
+    "year": "One more year",
+    "until": "Until {date}.",
+    "open": "No end date",
+    "openAbout": "The usual kind of contract.",
+    "other": "Until another day",
+    "day": "Last day of the contract",
+    "bad": "Choose a day after today.",
+    "save": "Renew the contract"
+  }
+}

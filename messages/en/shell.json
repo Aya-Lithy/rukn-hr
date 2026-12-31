@@ -1,0 +1,52 @@
+{
+  "skip": "Skip to the page",
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "people": "People",
+    "timeOff": "Time off",
+    "payroll": "Payroll",
+    "payslips": "Payslips",
+    "deadlines": "Deadlines",
+    "history": "History",
+    "settings": "Settings",
+    "more": "More",
+    "waiting": "{count, plural, one {1 request is waiting} other {{n} requests are waiting}}"
+  },
+  "account": {
+    "open": "Your account",
+    "profile": "My profile",
+    "payslips": "My payslips",
+    "signOut": "Sign out",
+    "otherLanguage": "العربية",
+    "theme": "Colours",
+    "themes": { "system": "Same as this device", "light": "Light", "dark": "Dark" },
+    "digits": "Digits"
+  },
+  "roles": { "admin": "HR", "manager": "Manager", "employee": "Employee" },
+  "demo": {
+    "roles": { "admin": "HR", "manager": "Manager", "employee": "Employee" },
+    "about": "This is a demo. The company, the people and the numbers are made up.",
+    "short": "Demo company",
+    "you": "You are {name}, {role}",
+    "switch": "See Rukn as",
+    "admin": "Runs HR and payroll for everyone",
+    "manager": "Leads the roastery and answers requests",
+    "employee": "Sees their own pay and time off",
+    "leave": "Leave the demo"
+  },
+  "search": {
+    "open": "Search",
+    "label": "Search people and pages",
+    "hint": "A name, a job or a page",
+    "nothing": "Nothing found for “{text}”.",
+    "people": "People",
+    "pages": "Pages",
+    "actions": "Do something",
+    "askLeave": "Ask for time off",
+    "recordLeave": "Record leave for someone",
+    "addPerson": "Add a person",
+    "openPayslip": "Open my last payslip",
+    "keys": "Use the arrows to choose and Enter to open."
+  }
+}
