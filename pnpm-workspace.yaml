@@ -1,0 +1,7 @@
+# Packages that may run an install script. Anything else is blocked.
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
