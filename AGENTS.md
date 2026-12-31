@@ -78,6 +78,9 @@ Read first: `docs/architecture.md`. For anything about pay or leave, also `docs/
 - Breakpoints: `sm`, `rail`, `margin`, `wide`. `md:` and `lg:` do nothing.
 - Say start and end, never left and right: `ms-2`, `ps-2`, `text-start`. Arrows get the class `turns`.
 - The colour `why` means "this number can explain itself". Never use it for anything else.
+- On a dark part, use the class `frame` and the ordinary buttons. Never write a colour for "on dark".
+- `voice` is for titles and totals, from `text-subtitle` up. Small headings use `heading`.
+- A new colour goes into `src/ui/theme.test.ts` too, next to the grounds it stands on.
 - `<Why>` needs a `Page` around it. Do not use it inside a dialog or inside the margin.
 - The title of a page is an answer, not a label, wherever there is something to answer.
 - One main button on a screen.

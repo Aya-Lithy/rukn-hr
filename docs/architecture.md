@@ -228,10 +228,24 @@ There is no library for signing in. The whole of it is in `src/server/auth`.
 ## The design system and the margin
 
 `src/app/globals.css` switches off Tailwind's own colours, sizes and breakpoints. Only the names defined there
-exist. Almost every colour holds a light and a dark value.
+exist. Almost every colour holds a light and a dark value. `src/ui/theme.test.ts` reads the colours from that
+file and measures the contrast of each pair, in both themes.
 
 One colour has one meaning. Faience, a blue-green, says "this number can explain itself". It is kept for these
-numbers and their notes.
+numbers, their notes and the number in the logo.
+
+**The logo** is in `src/ui/logo.tsx`. Rukn means corner. In square Kufic, the Arabic writing with only right
+angles, the letter ر is a corner. Turned half way round, it is a small Latin r. The mark is these two corners
+with a number between them. In English the name stands beside it. In Arabic the logo is the word ركن itself.
+
+**The frame** is the dark strip on top and the dark menu at the side, which meet in a corner. It has no colours
+of its own except its ground: the class `frame` puts the dark theme on any page, so buttons and fields in it
+need no special version. `page-theme` goes back to the theme of the page, for the white payslip on the front
+page. The colours are declared again on both classes. The build rewrites `light-dark()` for older browsers, and
+without that the frame would keep the light colours.
+
+**Two typefaces.** Kufam, drawn after square Kufic, speaks in titles and totals (`voice`). IBM Plex Sans Arabic
+carries everything else, small headings too (`heading`), because Kufam is hard to read when it is small.
 
 **The margin** is the signature of Rukn, in `src/ui/margin.tsx`. Old books explained a word in the margin of
 the page. Here a number does the same:
