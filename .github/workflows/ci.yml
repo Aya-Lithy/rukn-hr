@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push makes the older run useless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  static:
+    name: Types, lint and format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Each check runs even if the one before it failed, so one run shows every problem.
+      - run: pnpm typecheck
+      - run: pnpm lint && pnpm test:lint
+        if: ${{ !cancelled() }}
+      - run: pnpm format:check
+        if: ${{ !cancelled() }}
+
+  tests:
+    name: Tests on the built-in database
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+  postgres:
+    name: Server tests on a real Postgres
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -h 127.0.0.1"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # On a hosted Postgres the app's login is not a superuser. A superuser would hide permission mistakes.
+      - name: Make an ordinary login
+        run: |
+          psql postgres://postgres:postgres@localhost:5432/postgres --set ON_ERROR_STOP=1 \
+            -c "CREATE ROLE rukn LOGIN CREATEDB CREATEROLE PASSWORD 'rukn'" \
+            -c "CREATE DATABASE rukn OWNER rukn"
+      - name: Migrate, and migrate again
+        run: pnpm db:migrate && pnpm db:migrate
+        env:
+          DATABASE_URL: postgres://rukn:rukn@localhost:5432/rukn
+      - name: Every change of the schema has a migration
+        run: |
+          pnpm db:generate
+          test -z "$(git status --porcelain src/server/db/migrations)"
+      - run: pnpm test --project server
+        env:
+          TEST_DATABASE_URL: postgres://rukn:rukn@localhost:5432/rukn
+
+  browser:
+    name: Build and browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # The runner already has Chrome, so Playwright downloads nothing.
+      - run: pnpm e2e
+      - name: Keep the reports when something fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-reports
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: ignore
