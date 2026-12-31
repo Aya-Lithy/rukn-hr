@@ -95,7 +95,7 @@ describe('a lost connection', () => {
       );
     await useAll(); // Now the pool holds all the ten connections that it may open.
     const killed = client.query(`select pg_terminate_backend(pid) from pg_stat_activity, pg_sleep(0.2)
-      where datname = current_database() and application_name <> 'keep'`);
+      where datname = current_database() and backend_type = 'client backend' and application_name <> 'keep'`);
     await new Promise((resolve) => setTimeout(resolve, 50));
     // Node sleeps while the connections die, like a serverless function between two visits. So the pool does
     // not know it yet, and gives out ten dead connections.
@@ -108,8 +108,9 @@ describe('a lost connection', () => {
     log.mockRestore();
   });
 
+  // Only connections of clients. Postgres cleans up in the background by itself, and we may not stop that.
   const others = sql`select pg_terminate_backend(pid) from pg_stat_activity where datname = current_database()
-    and pid <> pg_backend_pid() and application_name <> 'keep'`;
+    and backend_type = 'client backend' and pid <> pg_backend_pid() and application_name <> 'keep'`;
 
   it('fails the work in progress, and the next work gets a new one', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
