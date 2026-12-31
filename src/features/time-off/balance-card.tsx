@@ -46,7 +46,7 @@ export async function BalanceCard({
           <h2 className="font-medium text-muted">{title}</h2>
           {balance ? (
             <>
-              <p className="voice text-[2rem] leading-tight">
+              <p className="voice text-total">
                 {known ? (
                   <Why
                     title={t('leftTitle', { year: format.text(String(known.year)) })}

@@ -18,7 +18,7 @@ export async function TeamMargin({
   return (
     <div className="grid max-w-md gap-8 margin:pt-2">
       <section>
-        <h2 className="mb-1 voice text-lead">{t('away.title')}</h2>
+        <h2 className="mb-1 heading">{t('away.title')}</h2>
         {away.length === 0 ? (
           <p className="text-small text-muted">{t('away.nobody')}</p>
         ) : (
@@ -58,7 +58,7 @@ export async function HolidaysAhead({ holidays }: { holidays: readonly HolidayAh
   ];
   return (
     <section>
-      <h2 className="mb-1 voice text-lead">{t('title')}</h2>
+      <h2 className="mb-1 heading">{t('title')}</h2>
       {holidays.length === 0 ? (
         <p className="text-small text-muted">{t('none')}</p>
       ) : (

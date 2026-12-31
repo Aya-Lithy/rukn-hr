@@ -152,7 +152,7 @@ export function RunScreen({ run, locale }: { run: PayrollRun; locale: string }) 
 
       {rows.length > 0 && (
         <Card className="mt-6 max-w-xl px-5 py-4 sm:px-6">
-          <h2 className="mb-2 voice text-heading">{t('where.title')}</h2>
+          <h2 className="mb-2 heading">{t('where.title')}</h2>
           <WhereItGoes totals={totals} explain />
         </Card>
       )}

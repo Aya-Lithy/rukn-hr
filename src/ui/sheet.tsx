@@ -44,9 +44,7 @@ export function Sheet({
             <div aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-control/50" />
             <Drawer.Content className="px-5 pt-2">
               <div className="flex items-start justify-between gap-4">
-                <Drawer.Title
-                  className={hideTitle ? 'sr-only' : 'mb-2 pt-1.5 voice text-[1.375rem] leading-(--lh-title)'}
-                >
+                <Drawer.Title className={hideTitle ? 'sr-only' : 'mb-2 pt-1.5 voice text-subtitle'}>
                   {title}
                 </Drawer.Title>
                 <Drawer.Close

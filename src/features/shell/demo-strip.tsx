@@ -26,9 +26,9 @@ export function DemoStrip({
   const choose = (next: Role) => next === role || run(() => switchPersona(next, locale));
 
   return (
-    <div data-strip className="bg-strip text-strip-ink rail:sticky rail:top-0 rail:z-30 print:hidden">
-      <div className="mx-auto flex h-10 max-w-[94rem] items-center justify-between gap-4 px-4 text-note sm:px-6">
-        <p className="py-1.5">
+    <div data-strip className="frame rail:sticky rail:top-0 rail:z-30 print:hidden">
+      <div className="flex h-10 items-center justify-between gap-4 px-4 text-note sm:px-6">
+        <p className="py-1.5 text-muted">
           <span className="sm:hidden">{t('demo.short')}</span>
           <span className="max-sm:hidden">{t('demo.about')}</span>
         </p>
@@ -38,7 +38,7 @@ export function DemoStrip({
               type="button"
               aria-busy={busy}
               className={cx(
-                '-me-2 flex min-h-10 items-center gap-1.5 rounded-tag px-2 font-medium transition-opacity hover:underline hover:underline-offset-4 focus-visible:outline-strip-ink',
+                '-me-2 flex min-h-10 items-center gap-1.5 rounded-tag px-2 font-medium transition-opacity hover:underline hover:underline-offset-4',
                 busy && 'opacity-60',
               )}
             >

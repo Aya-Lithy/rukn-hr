@@ -5,4 +5,4 @@ export const popupStyle =
   'data-starting-style:-translate-y-1 data-starting-style:opacity-0 data-ending-style:opacity-0';
 
 export const backdropStyle =
-  'fixed inset-0 bg-[#04100e]/45 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0';
+  'fixed inset-0 bg-shade transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0';

@@ -69,7 +69,7 @@ async function PayrollCard({ payroll }: { payroll: Data['payroll'] }) {
   const month = format.monthName(payroll.month);
   return (
     <Card className="px-5 pt-4 pb-5 sm:px-6">
-      <h2 className="voice text-heading">{t('title', { month })}</h2>
+      <h2 className="heading">{t('title', { month })}</h2>
       {payroll.people === 0 ? (
         <p className="mt-2 text-muted">{tRun('empty')}</p>
       ) : (
@@ -157,7 +157,7 @@ async function FirstSteps({ steps, ownId }: { steps: NonNullable<Data['firstStep
   return (
     <Card>
       <div className="px-5 pt-4 pb-3 sm:px-6">
-        <h2 className="voice text-heading">{t('title')}</h2>
+        <h2 className="heading">{t('title')}</h2>
         <p className="text-muted">{t('about')}</p>
       </div>
       <ol className="divide-y divide-line border-t border-line">

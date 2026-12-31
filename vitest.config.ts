@@ -17,7 +17,7 @@ export default defineConfig({
         resolve: { alias },
         test: {
           name: 'rules',
-          include: ['src/{domain,i18n,features}/**/*.test.ts'],
+          include: ['src/{domain,i18n,features,ui}/**/*.test.ts'],
           environment: 'node',
         },
       },

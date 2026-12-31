@@ -64,7 +64,9 @@ export function HeroPayslip({
             <span className="font-semibold">{tPayroll('slip.title', { month: format.month(month) })}</span>
             <span className="text-muted">{person}</span>
           </p>
-          <PayslipPaper slip={slip} before={before} opensItself="insurance" />
+          <div className="page-theme">
+            <PayslipPaper slip={slip} before={before} opensItself="insurance" />
+          </div>
           <p className="mt-3 text-note text-muted">{t('example')}</p>
         </div>
       </div>

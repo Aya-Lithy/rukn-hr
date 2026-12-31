@@ -60,7 +60,7 @@ export async function OwnHome({ scope, name }: { scope: Session['scope']; name: 
           />
           <div className="grid items-start gap-5 sm:grid-cols-2">
             <Card className="px-5 pt-4 pb-5 sm:px-6">
-              <h2 className="voice text-heading">{t('payslip.title')}</h2>
+              <h2 className="heading">{t('payslip.title')}</h2>
               {latest ? (
                 <>
                   <p className="mt-2 text-small text-muted">{format.month(latest.month)}</p>

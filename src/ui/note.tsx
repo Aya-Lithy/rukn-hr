@@ -6,11 +6,11 @@ import { Icon } from './icon';
 export function NoteHead({ ask, title }: { ask: string; title: ReactNode }) {
   return (
     <div className="mb-2 pe-9">
-      <p className="flex items-center gap-2 text-note font-semibold text-why">
+      <p className="mb-0.5 flex items-center gap-2 text-note font-semibold text-why">
         <span aria-hidden="true" className="size-1.5 bg-spark" />
         {ask}
       </p>
-      <h3 className="voice text-heading">{title}</h3>
+      <h3 className="heading">{title}</h3>
     </div>
   );
 }

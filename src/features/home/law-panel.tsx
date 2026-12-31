@@ -26,7 +26,7 @@ export async function LawPanel({ law, today }: { law: LawChange; today: IsoDate 
     <Card aria-labelledby="new-rules" className="overflow-hidden">
       <div className="px-5 pt-4 pb-5 sm:px-6">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-          <h2 id="new-rules" className="voice text-[1.375rem] leading-(--lh-title)">
+          <h2 id="new-rules" className="voice text-subtitle">
             {t(law.started ? 'since' : 'from', { date: format.date(law.from, 'day') })}
           </h2>
           <p className="text-small text-muted">

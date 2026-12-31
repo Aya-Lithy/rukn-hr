@@ -55,28 +55,28 @@ export async function Landing() {
       </PublicHeader>
 
       <main>
-        <div className={part}>
-          <HeroPayslip
-            month={monthOf(day)}
-            person={format.join(
-              locale === 'ar' ? [person.nameAr, person.jobAr] : [person.nameEn, person.jobEn],
-            )}
-          >
-            <h1 className="voice text-[clamp(2.5rem,1.4rem+3.6vw,4.25rem)] leading-[1.08] font-[720]! [&:lang(ar)]:leading-[1.3]">
-              {t('hero.title')}
-            </h1>
-            <p className="mt-5 max-w-lg text-lead text-muted">{t('hero.about')}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <DemoButton>{t('hero.demo')}</DemoButton>
-              <ButtonLink href="/sign-up" look="quiet">
-                {t('hero.start')}
-              </ButtonLink>
-            </div>
-            <p className="mt-4 max-w-md text-small text-muted">{t('hero.demoAbout')}</p>
-          </HeroPayslip>
+        <div className="frame">
+          <div className={`${part} pb-14 rail:pb-24`}>
+            <HeroPayslip
+              month={monthOf(day)}
+              person={format.join(
+                locale === 'ar' ? [person.nameAr, person.jobAr] : [person.nameEn, person.jobEn],
+              )}
+            >
+              <h1 className="voice text-hero font-[720]!">{t('hero.title')}</h1>
+              <p className="mt-5 max-w-lg text-lead text-muted">{t('hero.about')}</p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <DemoButton>{t('hero.demo')}</DemoButton>
+                <ButtonLink href="/sign-up" look="quiet">
+                  {t('hero.start')}
+                </ButtonLink>
+              </div>
+              <p className="mt-4 max-w-md text-small text-muted">{t('hero.demoAbout')}</p>
+            </HeroPayslip>
+          </div>
         </div>
 
-        <section className="mt-20 border-y border-line bg-surface py-14 rail:mt-28 rail:py-20">
+        <section className="border-b border-line bg-surface py-14 rail:py-24">
           <div className={part}>
             <RuleCounter
               title={t(isPast ? 'rules.past' : 'rules.ahead', { date: format.date(firstDay(after.from)) })}
@@ -102,7 +102,7 @@ export async function Landing() {
           <dl className="mt-8 grid gap-x-12 sm:grid-cols-2 margin:grid-cols-3">
             {(['payroll', 'deadlines', 'undo', 'roles', 'arabic', 'law'] as const).map((item) => (
               <div key={item} className="border-t border-ink py-5 margin:pb-10">
-                <dt className="voice text-heading">{t(`more.${item}.title`)}</dt>
+                <dt className="heading">{t(`more.${item}.title`)}</dt>
                 <dd className="mt-1.5 max-w-prose text-muted">
                   {item === 'law' ? format.text(t('more.law.about')) : t(`more.${item}.about`)}
                 </dd>
@@ -112,26 +112,26 @@ export async function Landing() {
         </section>
       </main>
 
-      <footer className="bg-strip text-strip-ink">
+      <footer className="frame">
         <div
           className={`${part} grid gap-x-16 gap-y-12 py-14 rail:grid-cols-[minmax(0,1fr)_auto] rail:items-end rail:py-20`}
         >
           <div>
             <h2 className={`max-w-2xl ${bigTitle}`}>{t('close.title')}</h2>
-            <p className="mt-3 max-w-xl text-lead opacity-80">{t('close.about')}</p>
+            <p className="mt-3 max-w-xl text-lead text-muted">{t('close.about')}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <DemoButton look="onStrip">{t('hero.demo')}</DemoButton>
-              <ButtonLink href="/sign-up" look="plainOnStrip">
+              <DemoButton>{t('hero.demo')}</DemoButton>
+              <ButtonLink href="/sign-up" look="quiet">
                 {t('hero.start')}
               </ButtonLink>
             </div>
           </div>
-          <Kufic className="h-24 self-end sm:h-32 rail:h-44" />
+          <Kufic className="h-28 self-end sm:h-36 rail:h-52" />
         </div>
         <div
-          className={`${part} flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 border-t border-strip-ink/20 py-6 text-small`}
+          className={`${part} flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 border-t border-line py-6 text-small`}
         >
-          <p className="max-w-3xl opacity-80">{t('footer.about')}</p>
+          <p className="max-w-3xl text-muted">{t('footer.about')}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {(
               [
@@ -140,10 +140,7 @@ export async function Landing() {
               ] as const
             ).map(([href, label]) => (
               <li key={href}>
-                <a
-                  href={href}
-                  className="inline-block py-1 underline underline-offset-4 focus-visible:outline-strip-ink"
-                >
+                <a href={href} className="inline-block py-1 underline underline-offset-4">
                   {label}
                 </a>
               </li>

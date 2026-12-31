@@ -70,7 +70,7 @@ export function TeamCalendar({
   return (
     <Card aria-labelledby="calendar">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 pt-4 pb-3 sm:px-6">
-        <h2 id="calendar" className="me-auto voice text-heading">
+        <h2 id="calendar" className="me-auto heading">
           {marks.length > 0 ? t('title', { month: monthName }) : t('nobody', { month: monthName })}
         </h2>
         <div className="-me-2 flex items-center">

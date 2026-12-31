@@ -1,5 +1,5 @@
 import 'server-only';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense, type ReactNode } from 'react';
 import { getNameOf } from '@/i18n/server';
 import { Link } from '@/i18n/navigation';
@@ -8,7 +8,7 @@ import { cast, personas } from '@/server/demo/cast';
 import { countWaiting } from '@/server/leave/queries';
 import { listRefs } from '@/server/people/queries';
 import type { Role } from '@/domain/access/can';
-import { Mark } from '@/ui/logo';
+import { Logo } from '@/ui/logo';
 import { Bone } from '@/ui/skeleton';
 import { Toasts } from '@/ui/toast';
 import { AccountMenu } from './account-menu';
@@ -27,11 +27,11 @@ export async function Shell({ children }: { children: ReactNode }) {
       >
         {t('skip')}
       </a>
-      <Suspense fallback={<div className="h-10 bg-strip print:hidden" />}>
+      <Suspense fallback={<div className="h-10 frame print:hidden" />}>
         <Strip />
       </Suspense>
 
-      <header className="flex items-center justify-between gap-2 px-4 pt-3 sm:px-6 rail:hidden print:hidden">
+      <header className="flex items-center justify-between gap-2 frame px-4 pt-1 pb-2 sm:px-6 rail:hidden print:hidden">
         <Brand />
         <div className="-me-2 flex items-center">
           <SearchButton small />
@@ -41,9 +41,9 @@ export async function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[94rem] rail:grid rail:grid-cols-[var(--rail-width)_minmax(0,1fr)] print:block">
-        <div className="sticky top-(--strip-height) hidden h-[calc(100dvh-var(--strip-height))] flex-col gap-4 overflow-y-auto px-3.5 py-5 rail:flex print:hidden">
-          <div className="px-2.5 pb-1">
+      <div className="rail:grid rail:grid-cols-[var(--rail-width)_minmax(0,1fr)] print:block">
+        <div className="sticky top-(--strip-height) hidden h-[calc(100dvh-var(--strip-height))] flex-col gap-4 overflow-y-auto frame px-3.5 pt-6 pb-4 rail:flex print:hidden">
+          <div className="px-2.5 pb-2.5">
             <Brand />
           </div>
           <SearchButton />
@@ -59,7 +59,7 @@ export async function Shell({ children }: { children: ReactNode }) {
         <main
           id="page"
           tabIndex={-1}
-          className="min-w-0 px-4 pt-5 pb-32 outline-none sm:px-6 rail:px-8 rail:pt-8 rail:pb-20 print:p-0"
+          className="mx-auto w-full max-w-[82rem] min-w-0 px-4 pt-6 pb-32 outline-none sm:px-6 rail:px-10 rail:pt-10 rail:pb-20 print:p-0"
         >
           {children}
         </main>
@@ -79,11 +79,10 @@ export async function Shell({ children }: { children: ReactNode }) {
 }
 
 async function Brand() {
-  const t = await getTranslations('common');
+  const [t, locale] = [await getTranslations('common'), await getLocale()];
   return (
-    <Link href="/home" className="inline-flex items-center gap-2.5 rounded-tag">
-      <Mark />
-      <span className="voice text-[1.375rem] leading-none">{t('rukn')}</span>
+    <Link href="/home" className="inline-flex min-h-8 items-center rounded-tag">
+      <Logo locale={locale} label={t('rukn')} />
     </Link>
   );
 }

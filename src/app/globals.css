@@ -114,47 +114,85 @@
   unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFC;
 }
 
-@theme {
-  /*
-   * The default palette is switched off, so a colour that is not decided here cannot be used.
-   * Every token holds both themes. Contrast was measured, not guessed: text is at least 4.5:1, marks 3:1.
-   */
+/*
+ * The colours. The default palette is switched off, so a colour that is not decided here cannot be used.
+ * Every token holds both themes. Contrast is a test and not a promise: src/ui/theme.test.ts measures each pair.
+ *
+ * They are declared again on `frame` and `page-theme`, because a value with `light-dark()` in it is only worked
+ * out where it is declared once the build has rewritten it for older browsers.
+ */
+:root,
+.frame,
+.page-theme {
+  /* The dark corner around every page. It is the brand, so it is the same in both themes. */
+  --frame: #0a2f2f;
+
+  --canvas: light-dark(#f1f5f4, #0a1514);
+  --surface: light-dark(#ffffff, #12201f);
+  --raised: light-dark(#ffffff, #1a2b2a);
+  --sunken: light-dark(#e5ecea, #071010);
+  --ink: light-dark(#0b2424, #e7f1ef);
+  --muted: light-dark(#4a6060, #9cb2af);
+  /* See-through, so one line fits every ground: paper, canvas, frame and a yellow notice. */
+  --line: light-dark(rgb(11 36 36 / 0.13), rgb(231 241 239 / 0.14));
+  --control: light-dark(#6d8482, #67857f);
+
+  /* Faience means one thing in Rukn: "this number can explain itself". Nothing else may wear it. */
+  --why: light-dark(#00747a, #5fd6cb);
+  --why-soft: light-dark(#cfeeea, #0f4a48);
+
+  /* Something waits for an answer. */
+  --wait-soft: light-dark(#fbeecb, #3a2f10);
+  --wait-ink: light-dark(#6b4a00, #f2cd6e);
+  /* Something is late, refused or cannot be undone. */
+  --late: light-dark(#b93a1e, #f08a6c);
+  --late-soft: light-dark(#fbe3dc, #43201a);
+  --late-ink: light-dark(#97290f, #ffb29b);
+  --good: light-dark(#1f7a4d, #6fd09b);
+
+  /* The two inlays of the leave calendar. Checked for colour blindness in both themes. */
+  --balance: light-dark(#2f4fc0, #6d88ee);
+  --other: light-dark(#b0446a, #d06a90);
+}
+/* A button that lies on the frame is made of the frame. */
+.frame {
+  --surface: #103d3c;
+}
+
+@theme inline {
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-canvas: light-dark(#eef3f2, #0d1716);
-  --color-surface: light-dark(#ffffff, #142220);
-  --color-raised: light-dark(#ffffff, #1b2c29);
-  --color-sunken: light-dark(#e4ebea, #0a1211);
-  --color-ink: light-dark(#0f2422, #e6f0ee);
-  --color-muted: light-dark(#4d6260, #9bb0ad);
-  --color-line: light-dark(#d5dfdd, #273936);
-  --color-control: light-dark(#748884, #63807b);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-why: var(--why);
+  --color-why-soft: var(--why-soft);
+  --color-wait-soft: var(--wait-soft);
+  --color-wait-ink: var(--wait-ink);
+  --color-late: var(--late);
+  --color-late-soft: var(--late-soft);
+  --color-late-ink: var(--late-ink);
+  --color-good: var(--good);
+  --color-balance: var(--balance);
+  --color-other: var(--other);
 
-  /* Faience means one thing in Rukn: "this number can explain itself". Nothing else may wear it. */
-  --color-why: light-dark(#00747a, #5fd6cb);
-  --color-why-soft: light-dark(#cfeeea, #0f4a48);
+  /* These are the same in both themes. */
+  /* The number in the logo, and the square at the start of a note. */
   --color-spark: #2fc4b8;
-
-  /* Something waits for an answer. */
   --color-wait: #e8b53a;
-  --color-wait-soft: light-dark(#fbeecb, #3a2f10);
-  --color-wait-ink: light-dark(#6b4a00, #f2cd6e);
-  /* Something is late, refused or cannot be undone. */
-  --color-late: light-dark(#b93a1e, #f08a6c);
-  --color-late-soft: light-dark(#fbe3dc, #43201a);
-  --color-late-ink: light-dark(#97290f, #ffb29b);
-  --color-good: light-dark(#1f7a4d, #6fd09b);
+  --color-on-wait: #3a2800;
+  /* What lies over the page while a dialog is open. */
+  --color-shade: rgb(3 16 16 / 0.5);
+}
 
-  /* The two inlays of the leave calendar. Checked for colour blindness in both themes. */
-  --color-balance: light-dark(#2f4fc0, #6d88ee);
-  --color-other: light-dark(#b0446a, #d06a90);
-
-  /* The strip above a demo company. */
-  --color-strip: light-dark(#0f2422, #1d312e);
-  --color-strip-ink: light-dark(#eef3f2, #e6f0ee);
-
+@theme {
   --font-sans: 'Rukn Digits', 'Plex', 'Plex fallback', sans-serif;
   --font-voice: 'Rukn Digits', 'Kufam', 'Kufam fallback', sans-serif;
 
@@ -167,12 +205,18 @@
   --text-base--line-height: var(--lh-body);
   --text-lead: 1.0625rem;
   --text-lead--line-height: var(--lh-body);
-  --text-heading: 1.125rem;
+  /* The name of a card or a part of a page. */
+  --text-heading: 1.0625rem;
   --text-heading--line-height: var(--lh-title);
-  --text-title: 1.875rem;
+  /* From here up, Rukn speaks in its own voice. These sizes grow with the screen. */
+  --text-subtitle: 1.375rem;
+  --text-subtitle--line-height: var(--lh-title);
+  --text-title: clamp(1.625rem, 1.45rem + 0.8vw, 2.125rem);
   --text-title--line-height: var(--lh-title);
-  --text-total: 2.375rem;
+  --text-total: clamp(2rem, 1.75rem + 1.1vw, 2.625rem);
   --text-total--line-height: 1.2;
+  --text-hero: clamp(2.5rem, 1.4rem + 3.8vw, 4.5rem);
+  --text-hero--line-height: var(--lh-hero);
 
   --breakpoint-*: initial;
   --breakpoint-sm: 40rem;
@@ -183,13 +227,15 @@
   --breakpoint-wide: 92rem;
 
   --radius-*: initial;
-  --radius-tag: 5px;
-  --radius-control: 9px;
-  --radius-card: 14px;
+  /* Nearly square, like the letters of the logo and the ends of the icons. */
+  --radius-tag: 3px;
+  --radius-control: 6px;
+  --radius-card: 10px;
   --radius-full: 999px;
 
   --shadow-*: initial;
-  --shadow-float: 0 1px 2px rgb(5 25 23 / 0.08), 0 12px 32px -8px rgb(5 25 23 / 0.28);
+  --shadow-sheet: 0 1px 2px rgb(5 25 25 / 0.05), 0 6px 16px -10px rgb(5 25 25 / 0.14);
+  --shadow-float: 0 1px 2px rgb(5 25 25 / 0.08), 0 12px 32px -8px rgb(5 25 25 / 0.3);
 
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
   --default-transition-duration: 160ms;
@@ -201,6 +247,7 @@
   --lh-note: 1.5;
   --lh-body: 1.55;
   --lh-title: 1.25;
+  --lh-hero: 1.05;
   --margin-width: 19rem;
   --rail-width: 13rem;
   /* The strip above a demo company stays on the screen, and the menu at the side starts under it. */
@@ -228,6 +275,7 @@
   --lh-note: 1.65;
   --lh-body: 1.75;
   --lh-title: 1.5;
+  --lh-hero: 1.3;
 }
 @media (width >= 92rem) {
   :root {
@@ -238,15 +286,15 @@
 
 @layer base {
   html {
-    background: var(--color-canvas);
-    color: var(--color-ink);
+    background: var(--canvas);
+    color: var(--ink);
     font-family: var(--font-sans);
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     /* Always there, so pages do not jump sideways when they get longer. */
     overflow-y: scroll;
-    accent-color: var(--color-ink);
+    accent-color: var(--ink);
   }
   body {
     font-size: var(--text-base);
@@ -264,7 +312,7 @@
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
-    text-decoration-color: var(--color-control);
+    text-decoration-color: var(--control);
     &:hover {
       text-decoration-color: currentColor;
     }
@@ -279,12 +327,12 @@
     cursor: not-allowed;
   }
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--color-why-soft);
-    color: var(--color-ink);
+    background: var(--why-soft);
+    color: var(--ink);
   }
   /* A phone zooms in on a field with small text, and never zooms back out. */
   @media (pointer: coarse) {
@@ -306,14 +354,49 @@
   }
 }
 
-/* Rukn's own voice: headlines and totals. */
+/*
+ * The frame: the strip on top and the menu at the side, which meet in a corner. A dark part is not a second set
+ * of colours. It is the dark theme, on any page, so everything that stands in it already knows how to look.
+ */
+@utility frame {
+  color-scheme: dark;
+  background-color: var(--frame);
+  color: var(--ink);
+}
+/* Paper that lies in the frame, and goes back to the theme of the page. */
+@utility page-theme {
+  color-scheme: light;
+  color: var(--ink);
+  :root[data-theme='dark'] & {
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) & {
+      color-scheme: dark;
+    }
+  }
+}
+
+/*
+ * Rukn's own voice: titles and totals, from `text-subtitle` up. The letters are drawn after square Kufic. That is
+ * character in a title and noise in a small heading, so the small ones use `heading`.
+ */
 @utility voice {
   font-family: var(--font-voice);
   font-weight: 650;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  /* Without this the font stacks some Arabic letters, such as the ones in «الخير». */
+  font-variant-ligatures: no-contextual;
   &:lang(ar) {
     letter-spacing: 0;
   }
+}
+
+/* The name of a card or of a part of a page. */
+@utility heading {
+  font-size: var(--text-heading);
+  line-height: var(--lh-title);
+  font-weight: 600;
 }
 
 /* Amounts in a column. */
@@ -332,7 +415,7 @@
   font: inherit;
   font-variant-numeric: inherit;
   white-space: nowrap;
-  text-decoration: underline dotted 1.5px var(--color-why);
+  text-decoration: underline dotted 1.5px var(--why);
   text-underline-offset: 5px;
   transition: background-color 160ms var(--ease-settle);
   /* Reaches 24px around small numbers without moving anything. */
@@ -342,18 +425,18 @@
     inset: -6px -4px;
   }
   &:hover {
-    background: color-mix(in oklab, var(--color-why-soft) 55%, transparent);
+    background: color-mix(in oklab, var(--why-soft) 55%, transparent);
   }
   &[aria-expanded='true'] {
-    background: var(--color-why-soft);
+    background: var(--why-soft);
     text-decoration-color: transparent;
   }
 }
 
 /* The way an accountant closes a sum: one line above the total, two lines below. */
 @utility closing-line {
-  border-block-start: 1.5px solid var(--color-ink);
-  border-block-end: 4px double var(--color-ink);
+  border-block-start: 1.5px solid var(--ink);
+  border-block-end: 4px double var(--ink);
 }
 
 /* Arrows and other pictures with a direction turn around in Arabic. */
@@ -393,7 +476,7 @@
   :root,
   :root[data-theme] {
     color-scheme: light;
-    --color-canvas: #fff;
+    --canvas: #fff;
   }
   html {
     font-size: 87.5%;

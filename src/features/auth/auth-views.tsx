@@ -7,6 +7,7 @@ import { readInvite } from '@/server/auth/accounts';
 import { getSession } from '@/server/auth/session';
 import { ButtonLink } from '@/ui/button-link';
 import { Card } from '@/ui/card';
+import { Kufic } from '@/ui/logo';
 import { Message } from '@/ui/message';
 import { Bone, BoneRows } from '@/ui/skeleton';
 import { PublicHeader } from '../landing/public-frame';
@@ -29,13 +30,16 @@ function AuthFrame({
   return (
     <>
       <PublicHeader path={path} />
-      <main className="mx-auto grid max-w-[94rem] gap-x-20 gap-y-12 px-4 pt-6 pb-24 sm:px-6 rail:grid-cols-[minmax(0,27rem)_minmax(0,34rem)] rail:px-10 rail:pt-14">
-        <div>
-          <h1 className="voice text-title rail:text-total">{title}</h1>
+      <main className="grid rail:min-h-[calc(100dvh-5.25rem)] rail:grid-cols-[minmax(0,3fr)_minmax(22rem,2fr)]">
+        <div className="mx-auto w-full max-w-lg px-4 pt-10 pb-16 sm:px-6 rail:py-16">
+          <h1 className="voice text-title">{title}</h1>
           <p className="mt-2 mb-8 text-lead text-muted">{about}</p>
           <Card className="p-5 sm:p-6">{children}</Card>
         </div>
-        <aside className="grid content-start gap-6 rail:pt-32">{aside}</aside>
+        <aside className="flex flex-col justify-between gap-16 frame px-4 py-12 sm:px-6 rail:px-12 rail:py-16">
+          <div className="max-w-md">{aside}</div>
+          <Kufic className="h-20 self-start rail:h-28" />
+        </aside>
       </main>
     </>
   );
@@ -44,7 +48,7 @@ function AuthFrame({
 function Steps({ title, steps }: { title: string; steps: readonly string[] }) {
   return (
     <div>
-      <h2 className="mb-4 voice text-heading">{title}</h2>
+      <h2 className="mb-4 heading">{title}</h2>
       <ul className="grid gap-4">
         {steps.map((step) => (
           <li key={step} className="flex gap-3.5 border-t border-line pt-4">
@@ -73,7 +77,7 @@ export async function SignInView() {
             ] as const
           ).map(([question, reply]) => (
             <div key={question} className="border-t border-line pt-4">
-              <dt className="voice text-heading">{question}</dt>
+              <dt className="heading">{question}</dt>
               <dd className="mt-1 max-w-prose text-muted">{reply}</dd>
             </div>
           ))}
@@ -180,7 +184,7 @@ export async function JoinView({ token: asked }: { token: Promise<string> }) {
 
 export function AuthBones() {
   return (
-    <div className="mx-auto max-w-[94rem] px-4 pt-24 sm:px-6 rail:px-10">
+    <div className="mx-auto max-w-lg px-4 pt-28 sm:px-6">
       <Bone className="mb-3 h-10 w-64" />
       <Bone className="mb-8 h-5 w-80" />
       <Card className="max-w-[27rem]">

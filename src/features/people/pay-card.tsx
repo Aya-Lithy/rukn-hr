@@ -50,9 +50,7 @@ export function PayCard({
           <h2 className="font-medium text-muted">{t('title')}</h2>
           {now && slip ? (
             <>
-              <p className="voice text-[2rem] leading-tight">
-                {t('monthly', { amount: format.pounds(monthlyPay(now)) })}
-              </p>
+              <p className="voice text-total">{t('monthly', { amount: format.pounds(monthlyPay(now)) })}</p>
               <p data-wire="under" className="mt-1 text-small text-muted">
                 {t.rich('net', {
                   amount: format.money(slip.net),
@@ -66,7 +64,7 @@ export function PayCard({
             </>
           ) : (
             <>
-              <p className="voice text-heading">{t('none')}</p>
+              <p className="heading">{t('none')}</p>
               <p className="text-small text-muted">{t('noneAbout')}</p>
             </>
           )}

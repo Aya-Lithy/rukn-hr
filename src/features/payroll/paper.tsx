@@ -70,10 +70,10 @@ export function PayslipPaper({
       </Lines>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line px-5 py-4 sm:px-6">
         <div>
-          <h2 className="voice text-lead">{t('net')}</h2>
+          <h2 className="heading">{t('net')}</h2>
           <p className="text-small text-muted">{t('slip.netIs')}</p>
         </div>
-        <p className="voice text-[2rem] leading-tight sm:text-total">
+        <p className="voice text-total">
           <Why
             title={t('net')}
             note={<WorkingNote title={t('net')} working={sumOf(deductions, slip.gross, slip.net)} />}

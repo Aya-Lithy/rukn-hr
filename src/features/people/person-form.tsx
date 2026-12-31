@@ -505,7 +505,7 @@ export function PersonForm({ data }: { data: PersonFormData }) {
 function Part({ title, about, children }: { title: string; about?: string; children: ReactNode }) {
   return (
     <Card className="px-5 pt-4 pb-6 sm:px-6">
-      <h2 className="voice text-heading">{title}</h2>
+      <h2 className="heading">{title}</h2>
       {about && <p className="text-small text-muted">{about}</p>}
       <div className="mt-4 grid items-start gap-x-5 gap-y-5 sm:grid-cols-2">{children}</div>
     </Card>
@@ -566,9 +566,7 @@ function Meaning({
           {results.map(({ label, value }) => (
             <div key={label} className="max-sm:flex max-sm:items-baseline max-sm:justify-between">
               <dt className="text-small">{label}</dt>
-              <dd className="voice text-heading tabular-nums">
-                {value ?? <span className="text-muted">–</span>}
-              </dd>
+              <dd className="heading tabular-nums">{value ?? <span className="text-muted">–</span>}</dd>
             </div>
           ))}
         </dl>

@@ -40,7 +40,7 @@ export function Dialog({
             )}
           >
             <div className="mb-3 flex items-start justify-between gap-4">
-              <Base.Title className="voice text-[1.375rem] leading-(--lh-title)">{title}</Base.Title>
+              <Base.Title className="voice text-subtitle">{title}</Base.Title>
               <Base.Close
                 aria-label={t('close')}
                 className="-me-2 -mt-1 grid size-10 shrink-0 place-items-center rounded-control text-muted transition-colors hover:bg-ink/7 hover:text-ink"

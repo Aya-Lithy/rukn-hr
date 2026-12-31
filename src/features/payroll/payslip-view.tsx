@@ -103,9 +103,7 @@ export async function PayslipView({
 
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           <Card className="px-5 py-4 sm:px-6">
-            <h2 className="voice text-lead">
-              {t('slip.yearSoFar', { year: format.text(String(year.year)) })}
-            </h2>
+            <h2 className="heading">{t('slip.yearSoFar', { year: format.text(String(year.year)) })}</h2>
             <p className="mb-2 text-small text-muted">{t('slip.yearNote', format.count(year.months))}</p>
             <dl className="divide-y divide-line text-small">
               {(
@@ -170,7 +168,7 @@ async function MonthList({
   const [t, format] = [await getTranslations('payroll'), await getFormat()];
   return (
     <nav aria-label={t('slip.months')} className="print:hidden">
-      <h2 className="mb-3 voice text-lead">{t('slip.months')}</h2>
+      <h2 className="mb-3 heading">{t('slip.months')}</h2>
       <ul className="flex flex-wrap gap-1.5">
         {months
           .toReversed()

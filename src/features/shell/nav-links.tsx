@@ -19,7 +19,7 @@ function WaitingBadge({ waiting, small = false }: { waiting: Promise<number>; sm
   return (
     <span
       className={cx(
-        'grid place-items-center rounded-tag bg-wait text-[#3a2800] tabular-nums',
+        'grid place-items-center rounded-tag bg-wait text-on-wait tabular-nums',
         small
           ? 'absolute -end-2.5 -top-1.5 h-4.5 min-w-4.5 px-1 text-[0.6875rem] leading-none font-semibold'
           : 'ms-auto h-5.5 min-w-5.5 px-1.5 text-note leading-none font-semibold',
@@ -45,7 +45,7 @@ export function RailLinks({ role, waiting }: { role: Role; waiting: Promise<numb
               aria-current={current ? 'page' : undefined}
               className={cx(
                 'flex min-h-10 items-center gap-3 rounded-control px-3 py-1.5 font-medium transition-colors',
-                current ? 'bg-surface text-ink' : 'text-muted hover:bg-ink/5 hover:text-ink',
+                current ? 'bg-ink/12 text-ink' : 'text-muted hover:bg-ink/6 hover:text-ink',
               )}
             >
               <Icon name={item.icon} />

@@ -107,7 +107,7 @@ export function RuleCounter({
             onChange={(event) => change(Number(event.target.value))}
             className="mt-4 h-8 w-full"
           />
-          <p aria-live="polite" className="mt-6 voice text-[1.625rem] leading-(--lh-title)">
+          <p aria-live="polite" className="mt-6 voice text-subtitle">
             {difference === 0
               ? t('same')
               : t(difference < 0 ? 'less' : 'more', { amount: format.money(Math.abs(difference)) })}

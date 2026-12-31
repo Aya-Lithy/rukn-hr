@@ -38,8 +38,8 @@ export function PageHead({
             {back.label}
           </Link>
         )}
-        {above && <p className="text-small text-muted">{above}</p>}
-        <h1 className="voice text-[1.625rem] leading-(--lh-title) sm:text-title">{title}</h1>
+        {above && <p className="mb-1 text-small text-muted">{above}</p>}
+        <h1 className="voice text-title">{title}</h1>
         {children && <div className="mt-1 text-muted">{children}</div>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2 print:hidden">{actions}</div>}

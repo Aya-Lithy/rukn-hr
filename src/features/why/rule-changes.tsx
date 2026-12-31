@@ -30,13 +30,13 @@ export async function ChangedRules({
       {changes.map((change) => (
         <div key={change.id} className="border-t border-line py-2 text-small">
           <dt>{t(`rules.${change.id}`)}</dt>
-          <dd className="mt-0.5 flex items-center gap-2 tabular-nums">
+          <dd className="mt-0.5 flex items-baseline gap-2 tabular-nums">
             <s className="text-muted decoration-1">
               <span className="sr-only">{t('was')} </span>
               {show(change, change.before)}
             </s>
-            <Icon name="arrow" className="size-4 text-muted" />
-            <span className="text-base font-semibold">
+            <Icon name="arrow" className="size-4 self-center text-muted" />
+            <span className="voice text-subtitle">
               <span className="sr-only">{t('becomes')} </span>
               {show(change, change.after)}
             </span>

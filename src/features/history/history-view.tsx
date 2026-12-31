@@ -87,8 +87,8 @@ async function Day({
   return (
     <Card>
       <h2 className="flex flex-wrap items-baseline gap-x-2 px-5 pt-3.5 pb-2 sm:px-6">
-        {near && <span className="voice text-lead">{near}</span>}
-        <span className={near ? 'text-small text-muted' : 'voice text-lead'}>{date}</span>
+        {near && <span className="heading">{near}</span>}
+        <span className={near ? 'text-small text-muted' : 'heading'}>{date}</span>
       </h2>
       <ul className="divide-y divide-line border-t border-line">
         {entries.map((entry) => (

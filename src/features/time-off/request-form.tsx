@@ -118,7 +118,7 @@ export function RequestForm({
             <div aria-live="polite">
               {range && review ? (
                 <>
-                  <h2 className="voice text-[1.375rem] leading-(--lh-title)">{t('count', { days })}</h2>
+                  <h2 className="voice text-subtitle">{t('count', { days })}</h2>
                   <p className="text-muted">
                     {format.join([tLeave(`kinds.${kind}`), format.range(range.start, range.end)])}
                   </p>
@@ -132,7 +132,7 @@ export function RequestForm({
                 </>
               ) : (
                 <>
-                  <h2 className="voice text-[1.375rem] leading-(--lh-title)">{t('none')}</h2>
+                  <h2 className="voice text-subtitle">{t('none')}</h2>
                   <p className="mt-1 text-small text-muted">{t('noneAbout')}</p>
                 </>
               )}

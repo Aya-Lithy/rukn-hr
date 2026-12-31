@@ -20,7 +20,7 @@ export async function RecentChanges({
   if (entries.length === 0) return null;
   return (
     <section className="max-w-md margin:pt-2">
-      <h2 className="mb-1 voice text-lead">{title}</h2>
+      <h2 className="mb-1 heading">{title}</h2>
       <ol>
         {entries.map((entry) => (
           <li key={entry.id} className="border-t border-line py-2 text-small first:border-0">

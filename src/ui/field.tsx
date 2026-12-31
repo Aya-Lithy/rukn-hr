@@ -493,7 +493,7 @@ export function Choices<Value extends string>({
             key={option.value}
             className={cx(
               'flex min-h-11 items-start gap-3 rounded-control border border-control bg-surface px-3 py-2.5 transition-colors hover:border-ink',
-              'has-checked:border-ink has-checked:shadow-[inset_0_0_0_1px_var(--color-ink)]',
+              'has-checked:border-ink has-checked:shadow-[inset_0_0_0_1px_var(--ink)]',
               'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink',
               error && 'border-late',
             )}

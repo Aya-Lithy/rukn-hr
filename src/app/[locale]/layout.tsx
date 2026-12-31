@@ -29,10 +29,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#eef3f2' },
-    { media: '(prefers-color-scheme: dark)', color: '#0d1716' },
-  ],
+  // The colour of the frame, so on a phone it runs on into the bar of the browser.
+  themeColor: '#0a2f2f',
 };
 
 /** The two files that the first screen needs in each language. The others load when they are used. */
