@@ -1,78 +1,64 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
-import js from "@eslint/js";
-import prettier from "eslint-config-prettier";
-import globals from "globals";
+import { readFileSync } from 'node:fs';
+import next from 'eslint-config-next/core-web-vitals';
+import nextTypescript from 'eslint-config-next/typescript';
+import { defineConfig } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+import rukn from './eslint/rules.mjs';
 
-const fileName = fileURLToPath(import.meta.url);
-const dirName = dirname(fileName);
+/** Read from the theme, so this rule and the styles cannot disagree. */
+const theme = readFileSync(new URL('./src/app/globals.css', import.meta.url), 'utf8');
+const breakpoints = [...theme.matchAll(/--breakpoint-([\w-]+):/g)].map(([, name]) => name);
 
-const compat = new FlatCompat({
-  baseDirectory: dirName,
-  recommendedConfig: js.configs.recommended,
-});
+export default defineConfig(
+  { ignores: ['.data/**', 'coverage/**', 'test-results/**', 'playwright-report/**'] },
+  { linterOptions: { reportUnusedDisableDirectives: 'error' } },
+  next,
+  nextTypescript,
 
-export default [
-  // 0️⃣  Base ESLint rules
-  js.configs.recommended,
-
-  // 1️⃣  Main preset stack (order matters)
-  ...compat.extends(
-    "plugin:@next/next/core-web-vitals",
-    "plugin:@typescript-eslint/recommended",
-    "plugin:react/recommended",
-    "plugin:react-hooks/recommended",
-    "plugin:jsx-a11y/recommended",
-    "plugin:import/recommended",
-    "plugin:import/typescript"
-  ),
-  // 2️⃣  Prettier – disable conflicting stylistic rules
-  prettier,
-
-  // 3️⃣  Project-wide tweaks
+  // Rules that read the types. They find what TypeScript allows and people do not mean.
   {
-    plugins: {
-      import: (await import("eslint-plugin-import")).default,
-    },
-    settings: {
-      react: { version: "detect" },
-      "import/resolver": { typescript: {} },
-    },
+    files: ['**/*.{ts,tsx}'],
+    extends: [tseslint.configs.recommendedTypeCheckedOnly],
+    languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },
     rules: {
-      "react/react-in-jsx-scope": "off",
-      "@typescript-eslint/consistent-type-imports": "error",
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
-        { argsIgnorePattern: "^_" },
+      '@typescript-eslint/no-deprecated': 'error',
+      // A new kind of leave or a new role has to be thought about in every switch.
+      '@typescript-eslint/switch-exhaustiveness-check': [
+        'error',
+        { considerDefaultExhaustiveForUnions: true },
       ],
-      "import/order": [
-        "error",
-        {
-          groups: [
-            "builtin",
-            "external",
-            "internal",
-            ["parent", "sibling", "index"],
-          ],
-        },
+      // Without "await" in front, a try block does not catch what goes wrong later.
+      '@typescript-eslint/return-await': ['error', 'error-handling-correctness-only'],
+      // React does not care what an event handler returns.
+      '@typescript-eslint/no-misused-promises': ['error', { checksVoidReturn: { attributes: false } }],
+      // Next.js wants async functions in places that have nothing to wait for: 'use server', 'use cache', headers().
+      '@typescript-eslint/require-await': 'off',
+      // A name with _ in front says: I take this out on purpose and do not need it.
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_', destructuredArrayIgnorePattern: '^_' },
       ],
     },
   },
 
-  // 4️⃣  Overrides ------------------------------------------------------
-
-  // ⬅ Build / config files – Node globals, script mode
+  // The architecture. The table of layers is at the top of eslint/rules.mjs.
   {
-    files: ["**/*.config.{js,cjs,mjs,ts,tsx}", "**/next.config.{js,mjs,ts}"],
-    languageOptions: {
-      sourceType: "script",
-      globals: globals.node, // use Node global set
-    },
+    files: ['src/**/*.{ts,tsx}'],
+    plugins: { rukn },
+    rules: { 'rukn/layers': 'error', 'rukn/system-access': 'error' },
+  },
+  {
+    files: ['src/{ui,features,app}/**/*.{ts,tsx}'],
+    plugins: { rukn },
+    rules: { 'rukn/class-names': ['error', { breakpoints }] },
   },
 
-  // 5️⃣  Ignores --------------------------------------------------------
+  // No components here. "use" is a plain verb: `useDatabase` in the server, `use` in a Playwright fixture.
   {
-    ignores: [".next/**", "dist/**", "coverage/**", "node_modules/**"],
+    files: ['src/{domain,server}/**/*.ts', 'tests/**/*.ts', 'e2e/**/*.ts'],
+    rules: { 'react-hooks/rules-of-hooks': 'off' },
   },
-];
+
+  // A plain link in a component test leads nowhere, so there is no page to lose.
+  { files: ['**/*.test.tsx'], rules: { '@next/next/no-html-link-for-pages': 'off' } },
+);
